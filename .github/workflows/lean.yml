@@ -20,21 +20,28 @@ jobs:
         working-directory: lean
     steps:
       - uses: actions/checkout@v4
-      - name: Add swap space so large files do not run out of memory
+      - name: Free disk space by removing preinstalled tools this build does not use
+        working-directory: .
+        run: |
+          df -h /
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL /usr/local/share/boost /usr/share/swift /usr/local/share/powershell /usr/local/share/chromium || true
+          sudo docker image prune --all --force > /dev/null 2>&1 || true
+          df -h /
+      - name: Add swap space if there is room
         working-directory: .
         continue-on-error: true
         run: |
-          df -h / /mnt || true
+          avail=$(df -BG --output=avail / | tail -1 | tr -dc '0-9')
+          size=$(( avail > 40 ? 8 : (avail > 28 ? 4 : 0) ))
+          echo "free space ${avail}G, adding ${size}G of swap"
+          if [ "$size" -gt 0 ]; then
+            sudo fallocate -l ${size}G /swapfile2
+            sudo chmod 600 /swapfile2
+            sudo mkswap /swapfile2
+            sudo swapon /swapfile2
+          fi
           free -h
-          dir=/mnt; [ -w /mnt ] || dir=/
-          avail=$(df -BG --output=avail "$dir" | tail -1 | tr -dc '0-9')
-          size=$(( avail > 20 ? 10 : (avail > 12 ? 6 : 2) ))
-          echo "free space ${avail}G in $dir, adding ${size}G of swap"
-          sudo fallocate -l ${size}G $dir/swapfile2 || sudo dd if=/dev/zero of=$dir/swapfile2 bs=1M count=$((size*1024))
-          sudo chmod 600 $dir/swapfile2
-          sudo mkswap $dir/swapfile2
-          sudo swapon $dir/swapfile2
-          free -h
+          df -h /
       - name: Install elan
         run: |
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
