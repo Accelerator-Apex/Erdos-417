@@ -22,12 +22,18 @@ jobs:
       - uses: actions/checkout@v4
       - name: Add swap space so large files do not run out of memory
         working-directory: .
+        continue-on-error: true
         run: |
-          sudo swapoff -a || true
-          sudo fallocate -l 16G /swapfile
-          sudo chmod 600 /swapfile
-          sudo mkswap /swapfile
-          sudo swapon /swapfile
+          df -h / /mnt || true
+          free -h
+          dir=/mnt; [ -w /mnt ] || dir=/
+          avail=$(df -BG --output=avail "$dir" | tail -1 | tr -dc '0-9')
+          size=$(( avail > 20 ? 10 : (avail > 12 ? 6 : 2) ))
+          echo "free space ${avail}G in $dir, adding ${size}G of swap"
+          sudo fallocate -l ${size}G $dir/swapfile2 || sudo dd if=/dev/zero of=$dir/swapfile2 bs=1M count=$((size*1024))
+          sudo chmod 600 $dir/swapfile2
+          sudo mkswap $dir/swapfile2
+          sudo swapon $dir/swapfile2
           free -h
       - name: Install elan
         run: |
