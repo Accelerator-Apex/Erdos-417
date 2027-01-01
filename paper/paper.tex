@@ -1,0 +1,141 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,geometry}
+\geometry{margin=2.5cm}
+\title{Erdős Problem \#417: an improved upper bound, a barrier for upper-bound methods, and a conditional answer}
+\author{Samyak Sharma}
+\date{January 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let V(x) be the number of totients up to x, which are the values of Euler's function $\varphi$, and let V$'$(x) be the number of distinct values $\varphi$(n) with n $\le$ x. Erdős asked whether V(x)/V$'$(x) has a limit, and whether such a limit is greater than 1. Both questions are open. This paper builds on OpenAI's asymptotic formula for the number of totients (September 2026) and on its Lean formalisation. It gives a Lean proof, with no hypotheses beyond OpenAI's formalised theorem, that V$'$(x)/V(x) $-$ R($\theta$(x)) tends to 0 for an explicit ratio R of OpenAI's phase coefficients, so that the limit exists if and only if R is constant, and that any limit is greater than 1. The mathematics of this reduction appeared earlier in writing, and this paper contributes the machine check. It also proves in Lean that V$'$ is regularly varying. With Josepho's comparison method and 385 weights found by linear programming, this paper certifies limsup V/V$'$ < 1.182926, which improves Josepho's 1.187406707 and, like his bound, depends on his deduction from OpenAI's estimates. It then proves that no argument of this upper-bound type can go below 1.1587294 at smoothness level y = 257. Finally, it shows that a finite-window conjecture of Bateman-Horn type on prime patterns (Conjecture E417), together with a flat-chain mass hypothesis (Hypothesis FCM) and a short list of smaller premises, implies that V/V$'$ has no limit. The implication and all of its certificate arithmetic are checked in Lean, while the premises are not proved.
+\end{abstract}
+\section{Introduction}
+For x $\ge$ 1, let V(x) be the number of integers v $\le$ x with v = $\varphi$(n) for some n, and let V$'$(x) be the number of distinct values $\varphi$(n) with 1 $\le$ n $\le$ x. As $\varphi$(n) $\le$ n, every value counted by V$'$(x) is at most x, so V$'$(x) $\le$ V(x). Erdős asked two questions, which are Problem \#417 in the Erdős problems list. The first asks whether V(x)/V$'$(x) tends to a limit, and the second asks whether that limit is greater than 1 if it exists. The formal-conjectures repository of Google DeepMind states both parts in Lean.
+
+Ford showed that V(x) and V$'$(x) have the same order of magnitude, so the ratio stays bounded. In September 2026, OpenAI published an asymptotic formula for V(x) with a bounded coefficient that depends on a phase $\theta$(x) in [0, 1), together with a Lean formalisation of the proof [1]. Their paper does not discuss Problem \#417, but several authors used it soon after. The Plasma AI wiki reduced part (i) to whether a ratio of OpenAI's coefficients is constant, and showed that any limit is greater than 1 [2]. Shimizu gave the same reduction with unconditional bounds 1 < liminf V/V$'$ $\le$ limsup V/V$'$ < $\infty$ [3]. Henriksson proved 1 < liminf V/V$'$ < 1.393498 [5], and Josepho, working with ChatGPT, proved limsup V/V$'$ $\le$ 1.187406707 from OpenAI's estimates [4]. None of these results is formalised except OpenAI's own theorem.
+
+This paper makes four contributions. Section 3 gives a Lean proof of the reduction and of part (ii) in its conditional form, and Section 4 proves the bound limsup V/V$'$ < 1.182926. Section 5 shows that upper-bound methods of Josepho's type cannot reach below about 1.1587, while Sections 6 to 8 give a conditional negative answer to part (i). The last two sections state what remains open and how the work was done, including the use of AI tools.
+
+Each claim carries one of six labels. LEAN means the Lean 4 kernel checked it with only the standard axioms propext, Classical.choice and Quot.sound, and with no sorry. PROVED means a written proof that no machine checked. CERTIFIED means an exact computation in integer or rational arithmetic, or in floating point with an explicit rounding margin, which at least two independent programs or runs reproduced. EVIDENCE means numerical or model-level support without a proof, CONJECTURE means a statement this paper does not prove, and OPEN means no proof is known.
+
+\section{Results}
+Table 1 lists the results and the status of each one. The Lean files are in the lean/ folder of the repository that accompanies this paper, and the scripts are in certificates/.
+
+\noindent\textbf{Table 1} Results and their status\par
+\begin{center}\small\begin{tabular}{lp{6.5cm}p{6.5cm}}\hline
+ & Result & Status \\\hline
+R1 & V$'$/V $-$ R($\theta$(x)) tends to 0 with R(s) = A(f$_0$; s)/A(1; s), so the limit exists if and only if R is constant on [0, 1) & LEAN (mathematics first given by Plasma AI and by Shimizu) \\
+R2 & Any limit of V/V$'$ is greater than 1 & LEAN \\
+R3 & The exact statements of the formal-conjectures repository: part (i) holds if and only if R is constant, and any limit of their ratio is greater than 1 & LEAN \\
+R4 & The limit points of V/V$'$ form the closed interval [liminf, limsup], and R is continuous on the circle & LEAN (statements first given by Plasma AI) \\
+R5 & V$'$ is regularly varying, so V$'$(cx)/V$'$(x) tends to c for every fixed c > 0 & LEAN \\
+R6 & limsup V/V$'$ < 1.182926 & CERTIFIED, depending on Josepho's deduction from OpenAI's estimates \\
+R7 & No proof of the class C(y) gives a bound below 1.1587294 at y = 257 & PROVED, with CERTIFIED values \\
+R8 & Conjecture E417, Hypothesis FCM and the listed premises together imply that V/V$'$ has no limit & PROVED from named premises, with the certificate arithmetic in LEAN \\
+\hline\end{tabular}\end{center}
+The root file of the Lean project imports 63 modules of this work on top of OpenAI's files, and the project builds with exit code 0 in 9,989 jobs, and every one of its 695 axiom checks returns a subset of the three standard axioms. The only sorry warnings in the build log come from an upstream library, PrimeNumberTheoremAnd, and none of the theorems here depends on them, as the axiom checks show.
+
+\section{The reduction and part (ii)}
+OpenAI's formula counts totients with a given least-preimage structure as T(x)(A(f; $\theta$(x)) + o(1)), where $\theta$(x) in [0, 1) is a phase and A(f; $\cdot$) is a coefficient built from a weight f. The weight f = 1 gives V(x), while a weight f$_0$ defined from the least preimage gives V$'$(x). So V$'$(x)/V(x) $-$ R($\theta$(x)) tends to 0, where R(s) = A(f$_0$; s)/A(1; s). As $\theta$(x) takes every value in [0, 1) along suitable sequences of x, the ratio V/V$'$ has a limit if and only if R is constant (R1). R is continuous on the circle, so the limit points of V/V$'$ fill the interval between 1/max R and 1/min R (R4), and any limit is greater than 1 (R2). The theorem erdos417\_unconditional in Unconditional.lean proves R1 and R2, with no hypotheses beyond OpenAI's formalised theorem.
+
+The Plasma AI wiki and Shimizu's note gave this reduction in writing before this work, as results that depend on OpenAI's formula [2, 3]. This paper claims only the Lean proof of it. The formal-conjectures statement of part (ii) also asserts that the limit exists, which is part (i), so this paper does not claim that statement. It proves the conditional form instead (R3, FC\_Erdos417.lean). The regular variation of V$'$ (R5, VpRegularProof.lean) follows from the same asymptotic, but neither earlier source states it.
+
+\section{The upper bound 1.182926}
+Josepho's method compares the least preimage of a totient v with the least preimages of v/t for small dilations t [4]. It writes the expected loss U of a random totient as a linear function of a finite set of states, which are the y-smooth parts of least preimages, and it bounds U by weak duality, using minimality, exchange comparisons between dilated values, a scale law, a star row for states above a cutoff D, and a bound $P_y$ for the rough part. The final bound is limsup V/V$'$ $\le$ 1/(1 $-$ U).
+
+This paper keeps y = 257 and raises the cutoff from Josepho's D = $10^{9}$ to D = $10^{11}$. A linear program with row and column generation found 385 non-negative selector weights, and a sharper rough term replaced Josepho's. It sums 1/(p $-$ 1)$^2$ over the primes 257 < p < $10^{8}$ and adds 1/($10^{8}$ $-$ 1) for the rest, which gives $P_y$ = 0.000585027452, and two separate scripts checked this value. Two independent exact evaluators then computed U. The first, jo\_eval3.py, uses Python fractions only, and the second, jo\_fast3.py, uses integer sums with an exact final step. They agree, and they give U = 0.154638104065326695298418447487 after rounding up at $10^{-30}$, so 1/(1 $-$ U) = 1.182925330333645.
+
+\medskip\noindent\textbf{Theorem 1 (CERTIFIED).}  limsup V(x)/V$'$(x) < 1.182926.\par\medskip
+The bound depends on Josepho's deduction from OpenAI's estimates in the same way that his own bound does. The same weights at D = $10^{12}$ give 1.18285555, but only one evaluator has checked that value, so it is EVIDENCE. For a single dilation t, Josepho's downward rows together with the upward rows are exactly the Hall conditions of the coupling between v and v/t, so adding more rows at one scale cannot improve the bound. The one-scale linear program stops improving near 1.181 to 1.183 at y = 257 (EVIDENCE).
+
+Lean already contains the deduction step of this method. JO\_Main.lean proves the bound from the rows, the star row, Henriksson's inequality, the rough bound and a dual certificate, and JO\_Headline.lean proves Josepho's 1.187406707 from two named numeric hypotheses. The bound 1.182926 is not in Lean yet, because its numeric certificate over all states up to D = $10^{11}$ has not been checked by the Lean kernel.
+
+\section{A barrier for upper-bound methods}
+A proof belongs to the class C(y) if it bounds limsup V/V$'$ by 1/(1 $-$ U), where U bounds the expected loss of the y-smooth state plus a rough term, and if it uses only linear constraints of five kinds: minimality inside the smooth part, exchange comparisons between dilated values, the scale law $\nu$(qA) $\le$ $\nu$(A)/q with equality when qA lies inside the totients, upper-bound counts (caps, the star row, rough bounds of $P_y$ type and a relative cap), and telescoping rows. The class contains Josepho's method and the method of Section 4. It excludes any statement about the joint law of the smooth state and the rough part, and any lower bound for counts of prime patterns.
+
+The harmonic world $W_H$(y) gives every state $\varphi$(a) with a y-smooth the weight $\kappa$/e, where e = $\varphi$(a), and it gives an independent rough part with no merges. Every constraint of C(y) holds in this world, including the star row at every cutoff, because of Lemma STAR-H, which states that the sum of 1/d over states d > D is at most B(D)/$\kappa$. So weak duality gives U $\ge$ $\alpha_H$(y) for every certificate in C(y), where $\alpha_H$(y) is the expected loss in the harmonic world.
+
+\medskip\noindent\textbf{Theorem 2 (PROVED, with CERTIFIED values).}  No proof in C(y) gives a bound below 1/(1 $-$ $\alpha_H$(y)). In particular, the barrier is at least 1.1587294 at y = 257, 1.1543928 at y = 509, 1.1505838 at y = 1021 and 1.1459523 at y = 2053.\par\medskip
+An independent check of this theorem led to two corrections before this version. The first is that a world cut off at a finite D breaks one real constraint, so the proof uses the world with no cutoff and drops an earlier claim that the barrier is the maximum over D. The second is that the scale law holds as an inequality in general. Theorem 1 sits 0.024 above the barrier at y = 257. As the barrier falls when y grows, it does not rule out bounds near 1.18 from larger y. Going below the barrier for a fixed y needs lower bounds on merges, which are lower bounds for prime patterns, and sieve methods cannot give these because of the parity problem.
+
+\section{A conditional negative answer to part (i)}
+The ratio depends on the phase only through merges, which happen when two different preimage structures give the same totient, so that the least preimage is cheaper than the structure suggests. With merges switched off, R becomes the ratio of the harmonic world, and that ratio does not depend on the phase (PROVED). Merges need prime patterns such as the pair (Q, rQ $-$ r + 1), which is why a conjecture about prime patterns enters the argument.
+
+The argument fixes a nominal table of merge rates and a certificate for it. The cut is at level h0 = 28, the bottom cut is at Z = 3500, the table includes a correction for the missing family tail, and the 37 heaviest bottoms are counted exactly for primes Q < 2.5$\cdot$$10^{8}$. This paper uses two versions of the table, a central version A and a most conservative version N. The certificate then states that if the true merge counts stay within a relative tolerance $\delta$ of the table, and the remaining error terms stay below a room R($\delta$), then R cannot be constant. Table 2 gives the largest tolerance $\delta_{\max}$ each version allows and the room at two tolerances.
+
+\noindent\textbf{Table 2} Certificate values for the two nominal tables\par
+\begin{center}\small\begin{tabular}{lllll}\hline
+Version & $\delta_{\max}$ & Room at $\delta$ = 1/100 & Room at $\delta$ = 1/200 & $d_{\mathrm{crit}}$ \\\hline
+A (central) & 0.0221 & 3.03$\cdot$$10^{-8}$ & 4.27$\cdot$$10^{-8}$ & 1.086$\cdot$$10^{-7}$ \\
+N (most conservative) & 0.0139 & 1.13$\cdot$$10^{-8}$ & 2.57$\cdot$$10^{-8}$ & 1.105$\cdot$$10^{-7}$ \\
+\hline\end{tabular}\end{center}
+The exact checker chk\_i8 passes both certificates (CERTIFIED arithmetic on a nominal table that is itself EVIDENCE). I8T\_Ex37.lean proves the implication with these constants for both versions, and its six theorems use only the standard axioms (LEAN). The exact count of the 37 heaviest bottoms covers 73\% of the merge mass below 2.5$\cdot$$10^{8}$ and about 25\% of the whole deletion mass. Three independent programs agree on it, and a brute-force $\varphi$ sieve found no mismatch in 65,601 pairs.
+
+\medskip\noindent\textbf{Theorem 3 (PROVED from named premises).}  For version A, suppose that Conjecture E417 holds with $\varepsilon$ = 1/100 (Section 7), that Hypothesis FCM holds (Section 8), and that four smaller premises hold. These are $H_{\mathrm{MON}}$, which states that the model mass of the flat-chain classes does not increase with the position of the top prime, the E(4) transfer at levels 2 to 4, and the bound on the b1$'$ allocation fluctuation described below. The fourth premise accepts the listed EVIDENCE rows, which are the tail of the $H_{2F}$ error for k $\ge$ 27 and the nominal table itself. Then lim V(x)/V$'$(x) does not exist.\par\medskip
+Several error rows have explicit values at h0 = 28. The transfer to primes costs 3.6$\cdot$$10^{-9}$ (PROVED, given Dusart's explicit prime bounds), the near-full part of the $H_{2F}$ error for k = 22 to 26 costs 8.2$\cdot$$10^{-11}$ (PROVED in the model), and the other rows cost less than $10^{-14}$. Together these use 3.7$\cdot$$10^{-9}$, which is 12.2\% of the room of version A, and leave 2.66$\cdot$$10^{-8}$. The transfer of the flat-chain mass to primes (step 7) holds for every k $\ge$ 22, and Lean checks its final arithmetic in Step7\_Closure.lean, Step7\_Closure2.lean and Step7\_Closure3.lean.
+
+The b1$'$ allocation fluctuation is the largest remaining row. With upper-bound sieve estimates alone it costs about 2.2$\cdot$$10^{-8}$ at the worst phase. This estimate rests on an extension of the sieve lemma S to weights of at least 1, which is an upper-bound sieve argument that this paper has not written out, and on constants taken from an earlier nominal table at h0 = 16, so it is EVIDENCE. If it holds, version A still passes but leaves only about 4.5$\cdot$$10^{-9}$ for Hypothesis FCM. Version N does not pass with upper bounds alone, because 2.2$\cdot$$10^{-8}$ exceeds its remaining 7.6$\cdot$$10^{-9}$. A sharper estimate of 2.7$\cdot$$10^{-9}$ would let version N pass, but that estimate needs a two-sided input of parity type, which would then become part of Conjecture E417. Theorem 3 is therefore stated for version A.
+
+Three premises from earlier drafts no longer appear. Junction independence of the depth law ($H_J$) follows from the product structure of OpenAI's weight in slack coordinates (PROVED), the density for failing levels (X1) follows from Lemma NS with Dusart's bounds (PROVED), and the completeness of the family list disappears because Conjecture E417 uses the complete merge event.
+
+Theorem 3 does not prove that the limit fails to exist. It reduces that statement to Conjecture E417, which is of parity type, to Hypothesis FCM, and to the smaller premises, and none of these is proved.
+
+\section{Conjecture E417}
+Fix a bottom v from the finite list of the certificate, with least preimage a, and a prime Q. The prime Q merges with v if some integer n$'$ < aQ has $\varphi$(n$'$) = v(Q $-$ 1), so that aQ is not the least preimage of v(Q $-$ 1). If Q divides a, the pair counts as merged too. This complete event covers every case, and two cases carry most of the mass. In an exchange, v(Q $-$ 1) = t(Q$'$ $-$ 1) for a prime Q$'$ $\ne$ Q and a totient t with a cheaper preimage, which asks whether (v/t)(Q $-$ 1) + 1 is prime. In a re-split, Q $-$ 1 = cee$'$ with e + 1 and e$'$ + 1 both prime, which gives a cheaper preimage with two large primes.
+
+\medskip\noindent\textbf{Conjecture E417($\varepsilon$).}  For every bottom v in the finite list, and every box I of log log Q in the window below that lies outside the exactly counted cells, the sum of 1/Q over primes Q with log log Q in I that merge with v equals (1 + $\theta$)r(v, I) with |$\theta$| $\le$ $\varepsilon$, where r(v, I) is the rate the certificate predicts for that cell. The same statement applies at levels 3 and above, with Q replaced by the higher primes of the chain.\par\medskip
+Theorem 3 uses $\varepsilon$ = 1/100, and any $\varepsilon$ below $\delta_{\max}$ from Table 2 would work. The window contains every bottom for Q $\ge$ 2.5$\cdot$$10^{8}$, up to the top of OpenAI's level-2 band near Q = $10^{912}$, and for Q < 2.5$\cdot$$10^{8}$ it contains only the bottoms outside the 37 heaviest, which carry about 27\% of the merge mass below 2.5$\cdot$$10^{8}$.
+
+The certificate's rates agree with the Bateman-Horn prediction wherever this paper measured both. Single exchanges match within 1 to 2\% for log log Q $\ge$ 2.5, and unions of re-splits give ratios between 0.94 and 1.02 against the Bateman-Horn union, inside a statistical error of 6 to 7\% (EVIDENCE). Inside the window the data are thin, with about 12,000 rows for log log Q between 4.15 and 5, so agreement at 2\% there is not confirmed. An earlier draft stated the conjecture against the Bateman-Horn rate itself, but the certificate uses the calibrated rate, so the conjecture now uses that rate.
+
+Conjecture E417 is not the twin prime conjecture and neither statement implies the other. The twin prime conjecture asserts that infinitely many pairs (p, p + 2) exist. Conjecture E417 asserts counts within 1\% on one fixed finite range for the patterns (Q, rQ $-$ r + 1) with finitely many multipliers r, together with the re-splits. As the range is finite, a computation could decide it in principle, but the range reaches about $10^{912}$. Sieve methods cannot prove either statement, because both need a lower bound for a prime pattern.
+
+\section{Hypothesis FCM}
+For k $\ge$ 22, let $D_k$ be the set of totients v with a preimage whose highest failing wall is at label k, with every wall from 7 to k $-$ 4 failing and every wall above k holding. The hard part of $D_k$ is the set of chains with a rough bottom, where the least preimage is rough and the weight f is close to 1. Let $\delta_k$ be the value mass of $D_k$ relative to N, and let $w_k$(28) be the depth weight, which is 1.15$\cdot$$10^{-4}$ for k = 22, 2.5$\cdot$$10^{-3}$ for k = 23 and 2.1$\cdot$$10^{-2}$ for k = 24, and tends to 1 as k grows.
+
+\medskip\noindent\textbf{Hypothesis FCM.}  The sum over k $\ge$ 22 of 1.567 $w_k$(28) $\delta_k$ is at most 2.66$\cdot$$10^{-8}$ for version A.\par\medskip
+If the b1$'$ estimate of Section 6 holds, the allowance falls to about 4.5$\cdot$$10^{-9}$. Table 3 gives the largest $\delta_k$ each version allows when one value of k takes the whole allowance.
+
+\noindent\textbf{Table 3} Largest value mass $\delta_k$ allowed for each k\par
+\begin{center}\small\begin{tabular}{lllllll}\hline
+k & 22 & 23 & 24 & 25 & 26 & 27 \\\hline
+A (allowance 2.66$\cdot$$10^{-8}$) & 1.9$\cdot$$10^{-6}$ & 8.7$\cdot$$10^{-8}$ & 1.06$\cdot$$10^{-8}$ & 2.6$\cdot$$10^{-9}$ & 9.5$\cdot$$10^{-10}$ & 4.7$\cdot$$10^{-10}$ \\
+N (allowance 7.6$\cdot$$10^{-9}$) & 5.4$\cdot$$10^{-7}$ & 2.5$\cdot$$10^{-8}$ & 3.0$\cdot$$10^{-9}$ & 7.4$\cdot$$10^{-10}$ & 2.7$\cdot$$10^{-10}$ & 1.3$\cdot$$10^{-10}$ \\
+\hline\end{tabular}\end{center}
+Hypothesis FCM is a quantitative statement and it is not of parity type. The milder part of $D_k$, where the remainder is at most about 4 times its band, fits the allowance in the model. The chains with a rough bottom are open, because every proved upper bound counts them by tuples and the tuple measure diverges. A second route avoids the mass bound and is complete except for an equidistribution step, but a test on exact data for v $\le$ $10^{8}$ found a correlation of 21 to 35\% between multiplicity and junction phase, so the data do not support that step.
+
+\section{What remains open}
+Part (i) remains open. Within the model of this paper, prime statistics at the level of Bombieri-Vinogradov or the generalised Riemann hypothesis cannot decide it, because a modified set of primes that matches all such statistics can make R constant (PROVED at model level). This barrier assumes that OpenAI's proof and the representation here use the primes only through statements of those kinds, and nobody has checked that line by line.
+
+The conditional answer has four limitations. The first limitation, and the one that most weakens Theorem 3, is that Conjecture E417 is of parity type, so current sieve methods cannot prove it. Hypothesis FCM is also open, and the b1$'$ estimate may shrink its allowance by a factor of about 6. $H_{\mathrm{MON}}$ and the E(4) transfer rest on EVIDENCE with margins of about 140 times, as a float grid supports $H_{\mathrm{MON}}$ and a Monte Carlo estimate gives the E(4) transfer a factor of about 4.1. Finally, the nominal table is itself EVIDENCE, so the certificate's arithmetic is exact only for that table.
+
+Theorem 1 could move into Lean in a few days of work, because the deduction is already in Lean and only the numeric certificate remains, and the kernel check of that certificate is mainly a long computation. Below the barrier of Theorem 2, progress needs lower bounds for prime patterns. A calibrated model predicts that V/V$'$ oscillates between about 1.13 and 1.14 (EVIDENCE), while public exact data stop at V/V$'$ = 1.101736 at x = $10^{11}$.
+
+\section{How this work was done}
+I directed and guided the use of Claude, an AI system made by Anthropic, for computation and for assistance in proving the results in this paper. I chose the problem, set the direction of each stage, decided which routes to follow and which to drop, and decided what this paper claims. Claude ran as several agents that wrote and ran the Python and C programs, searched for proofs, wrote the Lean files and checked each other's work. I take responsibility for every claim here. Claude is not an author.
+
+The results do not rest on trust in the AI output. The Lean kernel checks every claim labelled LEAN, with only the standard axioms, and the repository includes the build and an automatic axiom check. At least two independent programs reproduce every claim labelled CERTIFIED, in exact arithmetic or with an explicit rounding margin. A separate agent audited the conditional theorem against the files that support it, and that audit changed several statements in this paper, including the units of the transfer row, the target rate of Conjecture E417 and the list of premises. The classical sieve constants were read in their original sources. No person other than the author has yet checked this work.
+
+\section{Novelty}
+Searches of OpenAlex, Crossref, arXiv, Zenodo, GitHub, MathOverflow, the formal-conjectures repository, the Plasma AI wiki, the Erdős Ledger, Left to Solve and lean4human, and general web searches, on 1 January 2027, did not find the bound 1.182926, the barrier of Theorem 2, the conditional answer of Theorem 3, or the regular variation of V$'$. The same searches did not find a Lean proof of the reduction, whose mathematics appears in [2] and [3]. The best public upper bound found was Josepho's 1.187406707, and every status source read listed Problem \#417 as open.
+
+\section*{Acknowledgements}
+This work uses OpenAI's asymptotic formula and its Lean formalisation [1], the written reduction of the Plasma AI wiki [2] and of Shimizu [3], and Josepho's comparison method [4]. Henriksson [5], LeanMeanBean and the Erdős Problem a Day project gave earlier bounds and computations.
+
+\section*{References}
+\begin{enumerate}\small
+\item OpenAI. An asymptotic formula for the number of totients. 25 September 2026, with its Lean formalisation in the openai/math repository.
+\item Plasma AI wiki, erdosproblems.ai. Problem page E0417, lemmas L43 and L65, Proposition 417.2 and Theorem 417.3.
+\item S. Shimizu. Erdős Problem \#417: unconditional bounds for V(x)/V$'$(x), and a conditional reformulation of the limit question. Zenodo 25676211, 27 December 2026.
+\item Josepho. github.com/josepho-erdos/erdos-417-totient-bound, 30 December 2026.
+\item A. Henriksson. A harmonic bound for the ratio of two distinct-totient counts. Zenodo 24859435, 5 December 2026.
+\item Google DeepMind. formal-conjectures, FormalConjectures/ErdosProblems/417.lean.
+\item H. L. Montgomery and R. C. Vaughan. The large sieve. Mathematika 20 (1973), 119 to 134. doi:10.1112/S0025579300004708.
+\item J. H. van Lint and H.-E. Richert. On primes in arithmetic progressions. Acta Arithmetica 11 (1965), 209 to 216. doi:10.4064/aa-11-2-209-216.
+\item P. Dusart. Estimates of some functions over primes without R.H. arXiv:1002.0442, 2010.
+\item D. R. Heath-Brown. Lectures on sieves. arXiv:math/0209360, 2002.
+\item H. Riesel and R. C. Vaughan. On sums of primes. Arkiv för Matematik 21 (1983), 45 to 74. doi:10.1007/BF02384300.
+\end{enumerate}
+\end{document}

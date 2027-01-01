@@ -1,0 +1,84 @@
+{
+ "certificates": [
+  {
+   "nominal": "cfam_A_ex37.npz",
+   "soft_walls": "rel_h28_c1.00_yK.npy",
+   "epsilon_delta": "6254599162492145/288230376151711744",
+   "e_bin": 0,
+   "error_classes": "cls: 0 delta, 1 interval (err 1), 2 exact (err 0)",
+   "lean_form": "Lemma 7**_U fixed functional: k=1 rotated by arg Z, minus kappa*k0 (Theorem1Logic.lean I8); tails from T_corr.json x supfac",
+   "constants": {
+    "W": "319769081915481/200000000000000",
+    "rhohat": "984791224318475/1125899906842624",
+    "kappa": "6448227353174715/9444732965739290427392",
+    "B0": "0",
+    "SA0": "0",
+    "Sw": "0",
+    "T0": "1055890835307/500000000000000",
+    "T1": "520537623207/100000000000000000000",
+    "Str0": "0",
+    "Str1": "0",
+    "Adv0hat": "269511390197/125000000000000",
+    "Adv0one": "2031835118407/125000000000000",
+    "Advhat": "10564409/200000000000000",
+    "Advone": "402899307/1000000000000000",
+    "normD_rhohat": "4818438858177857/78125000000000000000000"
+   },
+   "check": {
+    "lhs": "202039140964382594272201198581630445211607787847/3336416702224672261008344764488089600000000000000000000",
+    "rhs": "4818438858177857/78125000000000000000000",
+    "lhs_float": 6.055572759531684e-08,
+    "rhs_float": 6.167601738467657e-08,
+    "margin_ratio": 0.9818358928337992
+   },
+   "delta_max_float_with_tail": 0.022146222461835112,
+   "delta_max_float_no_tail": 0.02503668129501337,
+   "supfac": 1.0000057589622735,
+   "files": {
+    "cfam_A_ex37.npz": "5b192b30a2fa7d396d4b039288dbd70c90e0ba0a60f292821cc9e07003523b12",
+    "rel_h28_c1.00_yK.npy": "d9ceb9da313a9bede67c810745e4dd9ab71b114920dfb628beef983e80ea9dcc",
+    "i8_cls.py": "ae332d53d88acd9b29a5fd89afc0992051bc325852d84e8f915b82d78bca7784"
+   }
+  },
+  {
+   "nominal": "cfam_N_ex37.npz",
+   "soft_walls": "rel_h28_c1.00_yK.npy",
+   "epsilon_delta": "7782220156096217/576460752303423488",
+   "e_bin": 0,
+   "error_classes": "cls: 0 delta, 1 interval (err 1), 2 exact (err 0)",
+   "lean_form": "Lemma 7**_U fixed functional: k=1 rotated by arg Z, minus kappa*k0 (Theorem1Logic.lean I8); tails from T_corr.json x supfac",
+   "constants": {
+    "W": "1525991935634877/1000000000000000",
+    "rhohat": "987637505836375/1125899906842624",
+    "kappa": "7184601744920075/9444732965739290427392",
+    "B0": "0",
+    "SA0": "0",
+    "Sw": "0",
+    "T0": "1055890835307/500000000000000",
+    "T1": "520537623207/100000000000000000000",
+    "Str0": "0",
+    "Str1": "0",
+    "Adv0hat": "1475445954669/1000000000000000",
+    "Adv0one": "1109588093967/100000000000000",
+    "Advhat": "19185887/500000000000000",
+    "Advone": "1169799/4000000000000",
+    "normD_rhohat": "3668473490497351/78125000000000000000000"
+   },
+   "check": {
+    "lhs": "113955806862795443850647012802883059277874614083/2483991095043092488216810623493734400000000000000000000",
+    "rhs": "3668473490497351/78125000000000000000000",
+    "lhs_float": 4.5876093151138504e-08,
+    "rhs_float": 4.695646067836609e-08,
+    "margin_ratio": 0.9769921431125804
+   },
+   "delta_max_float_with_tail": 0.013870532697296739,
+   "delta_max_float_no_tail": 0.01637264916219041,
+   "supfac": 1.0000057589622735,
+   "files": {
+    "cfam_N_ex37.npz": "f5ebef0c91f1bd40f13fe823536516319b5f81f9361d16625f0d7c3bc2307dba",
+    "rel_h28_c1.00_yK.npy": "d9ceb9da313a9bede67c810745e4dd9ab71b114920dfb628beef983e80ea9dcc",
+    "i8_cls.py": "ae332d53d88acd9b29a5fd89afc0992051bc325852d84e8f915b82d78bca7784"
+   }
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+Erdős Problem #417: bounds, a barrier and a conditional answer
+Copyright 2027 Samyak Sharma
+
+The code in this repository is licensed under the Apache License, Version 2.0 (see LICENSE).
+The text in paper/ and docs/ is licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+
+This repository includes Lean code from OpenAI's openai/math repository (commit 25d68c0),
+in lean/OAI/ and lean/ComparatorChallenges/, which is licensed under the Apache License,
+Version 2.0 (see lean/LICENSE-OpenAI). Those files are copied without change.

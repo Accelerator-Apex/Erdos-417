@@ -1,0 +1,4 @@
+.lake/
+*.check.txt
+__pycache__/
+*.pyc

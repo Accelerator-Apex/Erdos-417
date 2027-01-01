@@ -1,0 +1,41 @@
+name: Lean build
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    defaults:
+      run:
+        shell: bash
+        working-directory: lean
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Get the Mathlib build cache
+        run: lake exe cache get
+      - name: Keep built files between runs
+        uses: actions/cache@v4
+        with:
+          path: lean/.lake/build
+          key: lean-build-${{ hashFiles('lean/**/*.lean', 'lean/lake-manifest.json') }}
+          restore-keys: lean-build-
+      - name: Build the modules the final theorems use
+        run: lake build +Erdos417 2>&1 | tee build.log
+      - name: Check axioms
+        run: |
+          python3 - <<'PY'
+          import re, sys
+          log = open("build.log", encoding="utf-8", errors="replace").read().replace("\n", " ")
+          ok = {"propext", "Classical.choice", "Quot.sound"}
+          bad = [a for lst in re.findall(r"depends on axioms: \[([^\]]*)\]", log) for a in (x.strip() for x in lst.split(",")) if a and a not in ok]
+          if "sorryAx" in log or bad:
+              print("non-standard axioms:", sorted(set(bad))); sys.exit(1)
+          print("all axioms standard")
+          PY

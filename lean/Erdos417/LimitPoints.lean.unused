@@ -1,0 +1,44 @@
+import Erdos417.Unconditional
+
+/-!
+# Every value `1/R(s)` is a limit point of `V/V'` (coordinator, 24 Dec 2026)
+
+For every phase `s ∈ [0,1)`, `V(x)/V'(x)` comes within any `ε` of `1/R(s)` for arbitrarily large `x`.
+So the set of limit points of `V/V'` contains `{1/R(s) : s ∈ [0,1)}`, and `lim V/V'` exists only if `R` is
+constant, which is the same conclusion `erdos417_unconditional` reaches by another route. It uses
+`erdos417_unconditional`, `phase_of_lam lam_pos` (every phase recurs) and `R_lower` (`R ≥ r₀ > 0`).
+No continuity of `R` is needed.
+-/
+
+namespace OAI.TotientAsymptotic.Erdos417F
+
+open Filter
+open scoped Topology
+
+theorem R_pos_unconditional : ∃ r0 : ℝ, 0 < r0 ∧ ∀ s ∈ Set.Ico (0 : ℝ) 1, r0 ≤ R s :=
+  R_lower totient_asymptotic_formula (fun k hk => weighted_totient_asymptotic k hk) hypL73
+    (phase_of_lam lam_pos)
+
+/-- **Every `1/R(s)` is a limit point of `V/V'`.** -/
+theorem inv_R_is_limit_point (s : ℝ) (hs : s ∈ Set.Ico (0 : ℝ) 1) :
+    ∀ ε > 0, ∃ᶠ x : ℝ in atTop, dist (V x / V' x) (R s)⁻¹ < ε := by
+  intro ε hε
+  obtain ⟨r0, hr0, hR⟩ := R_pos_unconditional
+  have hRs : R s ≠ 0 := ne_of_gt (lt_of_lt_of_le hr0 (hR s hs))
+  have hcont : ContinuousAt (fun y : ℝ => y⁻¹) (R s) := continuousAt_inv₀ hRs
+  obtain ⟨δ, hδ, hδε⟩ := Metric.continuousAt_iff.mp hcont ε hε
+  have h1 := erdos417_unconditional.1
+  have h2 : ∀ᶠ x : ℝ in atTop, dist (V' x / V x - R (theta x)) 0 < δ :=
+    Metric.tendsto_nhds.mp h1 δ hδ
+  have hph := phase_of_lam lam_pos s hs
+  refine (hph.and_eventually h2).mono ?_
+  rintro x ⟨hθ, hx⟩
+  rw [hθ, Real.dist_eq, sub_zero] at hx
+  have hd : dist (V' x / V x) (R s) < δ := by rw [Real.dist_eq]; exact hx
+  have := hδε hd
+  simpa [inv_div] using this
+
+end OAI.TotientAsymptotic.Erdos417F
+
+#print axioms OAI.TotientAsymptotic.Erdos417F.R_pos_unconditional
+#print axioms OAI.TotientAsymptotic.Erdos417F.inv_R_is_limit_point

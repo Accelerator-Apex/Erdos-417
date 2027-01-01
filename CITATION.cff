@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Erdős Problem #417: an improved upper bound, a barrier for upper-bound methods, and a conditional answer"
+authors:
+  - family-names: Sharma
+    given-names: Samyak
+    orcid: "https://orcid.org/0009-0005-7426-3457"
+version: 1.0.0
+license: Apache-2.0
+repository-code: "https://github.com/Accelerator-Apex/Erdos-417"
+keywords:
+  - Erdős problems
+  - Euler totient function
+  - Lean 4
+  - formal verification
+  - analytic number theory
+abstract: >-
+  This repository proves part of Erdős Problem #417 in Lean, showing that any limit of
+  V(x)/V′(x) is greater than 1. It also certifies limsup V/V′ < 1.182926 and proves that
+  the limit does not exist if a conjecture on prime patterns and further hypotheses hold.
+  I directed and guided the use of Claude for computation and for help with proofs.
