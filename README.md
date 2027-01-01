@@ -1,5 +1,7 @@
 # Erdős Problem #417: bounds, a barrier and a conditional answer
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25867140.svg)](https://doi.org/10.5281/zenodo.25867140)
+
 This repository holds the Lean proofs, the certificate scripts and the paper for work on Erdős Problem #417 by Samyak Sharma. The problem asks whether V(x)/V′(x) has a limit, where V(x) counts the totients up to x and V′(x) counts the distinct values φ(n) with n ≤ x, and whether such a limit is greater than 1. Both questions are still open.
 
 The paper is paper/paper.pdf, built from its LaTeX source paper/paper.tex. It has not been peer reviewed.
@@ -41,7 +43,7 @@ The last argument sums the rough term over primes up to 10⁸, and leaving it ou
 
 ## Citing this work
 
-If you use the results, the Lean proofs, the certificates or the data in this repository, please cite the paper and this repository, and keep the credit to the earlier work listed under Credits. The licences also require credit: anyone who reuses the code must keep the NOTICE file with the author's name (Apache 2.0), and anyone who reuses the paper's text or figures must credit the author (CC BY 4.0). GitHub's "Cite this repository" button gives the same citation from CITATION.cff.
+If you use the results, the Lean proofs, the certificates or the data in this repository, please cite the paper and this repository, and keep the credit to the earlier work listed under Credits. The licences also require credit: anyone who reuses the code must keep the NOTICE file with the author's name (Apache 2.0), and anyone who reuses the paper's text or figures must credit the author (CC BY 4.0). GitHub's "Cite this repository" button gives the same citation from CITATION.cff. Zenodo keeps a permanent copy of each release, with the DOI 10.5281/zenodo.25867140 for all versions and 10.5281/zenodo.25867141 for version 1.0.0.
 
 ```
 @misc{sharma2027erdos417,
@@ -49,7 +51,8 @@ If you use the results, the Lean proofs, the certificates or the data in this re
   title  = {Erd{\H{o}}s Problem \#417: an improved upper bound, a barrier for upper-bound methods, and a conditional answer},
   year   = {2027},
   note   = {Lean proofs, certificates and paper, version 1.0.0},
-  url    = {https://github.com/Accelerator-Apex/Erdos-417}
+  doi    = {10.5281/zenodo.25867140},
+  url    = {https://doi.org/10.5281/zenodo.25867140}
 }
 ```
 

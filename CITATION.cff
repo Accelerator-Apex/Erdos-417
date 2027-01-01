@@ -6,6 +6,8 @@ authors:
     given-names: Samyak
     orcid: "https://orcid.org/0009-0005-7426-3457"
 version: 1.0.0
+doi: 10.5281/zenodo.25867140
+date-released: 2027-01-01
 license: Apache-2.0
 repository-code: "https://github.com/Accelerator-Apex/Erdos-417"
 keywords:
