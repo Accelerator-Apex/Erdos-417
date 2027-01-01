@@ -2,7 +2,13 @@ name: Lean build
 
 on:
   push:
+    branches: [main]
   pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: lean-build-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -14,20 +20,35 @@ jobs:
         working-directory: lean
     steps:
       - uses: actions/checkout@v4
+      - name: Add swap space so large files do not run out of memory
+        working-directory: .
+        run: |
+          sudo swapoff -a || true
+          sudo fallocate -l 16G /swapfile
+          sudo chmod 600 /swapfile
+          sudo mkswap /swapfile
+          sudo swapon /swapfile
+          free -h
       - name: Install elan
         run: |
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Get the Mathlib build cache
         run: lake exe cache get
-      - name: Keep built files between runs
-        uses: actions/cache@v4
+      - name: Restore built files from earlier runs
+        uses: actions/cache/restore@v4
         with:
           path: lean/.lake/build
-          key: lean-build-${{ hashFiles('lean/**/*.lean', 'lean/lake-manifest.json') }}
+          key: lean-build-${{ hashFiles('lean/**/*.lean', 'lean/lake-manifest.json') }}-${{ github.run_id }}
           restore-keys: lean-build-
       - name: Build the modules the final theorems use
         run: lake build +Erdos417 2>&1 | tee build.log
+      - name: Save built files, even after a failure
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: lean/.lake/build
+          key: lean-build-${{ hashFiles('lean/**/*.lean', 'lean/lake-manifest.json') }}-${{ github.run_id }}
       - name: Check axioms
         run: |
           python3 - <<'PY'
