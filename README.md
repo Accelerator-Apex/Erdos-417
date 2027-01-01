@@ -39,9 +39,23 @@ python certificates/bound/eval_fast.py 257 100000000000 certificates/bound/weigh
 
 The last argument sums the rough term over primes up to 10⁸, and leaving it out gives the weaker value 1.1829382. Both scripts print U and 1/(1 − U), and the reference outputs are the .out files in the same folder. The barrier values come from certificates/barrier/barrier_values.py, with its logs beside it. The conditional certificates are in certificates/conditional/certificates_final.json and the exact checker is check_certificate.py. The two nominal tables it reads are about 570 MB each, which is too large for GitHub, so they will be on Zenodo.
 
+## Citing this work
+
+If you use the results, the Lean proofs, the certificates or the data in this repository, please cite the paper and this repository, and keep the credit to the earlier work listed under Credits. The licences also require credit: anyone who reuses the code must keep the NOTICE file with the author's name (Apache 2.0), and anyone who reuses the paper's text or figures must credit the author (CC BY 4.0). GitHub's "Cite this repository" button gives the same citation from CITATION.cff.
+
+```
+@misc{sharma2027erdos417,
+  author = {Sharma, Samyak},
+  title  = {Erd{\H{o}}s Problem \#417: an improved upper bound, a barrier for upper-bound methods, and a conditional answer},
+  year   = {2027},
+  note   = {Lean proofs, certificates and paper, version 1.0.0},
+  url    = {https://github.com/Accelerator-Apex/Erdos-417}
+}
+```
+
 ## Credits
 
-This work builds on OpenAI's asymptotic formula for the number of totients and its Lean formalisation, on the written reduction by the Plasma AI wiki and by Shimizu, and on Josepho's comparison method. The paper lists all sources. I directed and guided the use of Claude, an AI system made by Anthropic, for computation and for assistance in proving the results; section 10 of the paper describes how.
+This work builds on OpenAI's asymptotic formula for the number of totients and its Lean formalisation, on the written reduction by the Plasma AI wiki and by Shimizu, and on Josepho's comparison method. The paper lists all sources. I directed and guided the use of Claude, an AI system made by Anthropic, for computation and for assistance in proving the results, and the section "Use of AI tools" in the paper describes how.
 
 ## Licence
 
