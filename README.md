@@ -2,7 +2,7 @@
 
 This repository holds the Lean proofs, the certificate scripts and the paper for work on Erdős Problem #417 by Samyak Sharma. The problem asks whether V(x)/V′(x) has a limit, where V(x) counts the totients up to x and V′(x) counts the distinct values φ(n) with n ≤ x, and whether such a limit is greater than 1. Both questions are still open.
 
-The paper is in paper/ as paper.md, paper.docx and paper.tex. It has not been peer reviewed.
+The paper is in paper/ as paper.pdf, with its LaTeX source paper.tex and a Word copy paper.docx. It has not been peer reviewed.
 
 ## Results
 

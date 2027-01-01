@@ -92,15 +92,55 @@ UNI = {"φ": r"\varphi", "θ": r"\theta", "ε": r"\varepsilon", "δ": r"\delta",
        "≤": r"\le", "≥": r"\ge", "≠": r"\ne", "≈": r"\approx", "·": r"\cdot", "∞": r"\infty", "−": "-", "′": "'", "₀": "_0", "²": "^2"}
 
 
+MATHMAP = {"φ": r"\varphi ", "θ": r"\theta ", "ε": r"\varepsilon ", "δ": r"\delta ", "κ": r"\kappa ", "ν": r"\nu ", "α": r"\alpha ",
+           "≤": r"\le ", "≥": r"\ge ", "≠": r"\ne ", "≈": r"\approx ", "·": r"\cdot ", "∞": r"\infty ", "−": "-", "′": "'", "₀": "_0", "²": "^2"}
+SUBS = {"D_k": "D_k", "δ_k": "\\delta_k", "δ_max": "\\delta_{\\max}", "w_k": "w_k", "P_y": "P_y", "H_2F": "H_{2F}", "H_MON": "H_{\\mathrm{MON}}",
+        "H_J": "H_J", "d_crit": "d_{\\mathrm{crit}}", "α_H": "\\alpha_H", "W_H": "W_H"}
+VARS = set("V R U Q x y n s t v k D Z C q p d e f r T c".split()) | {"V′", "Q′", "n′", "e′", "φ", "θ", "δ", "ε", "κ", "ν"}
+
+
+def latexify(m):
+    out = []
+    for ch in m:
+        out.append(MATHMAP.get(ch, ch))
+    t = "".join(out)
+    for a, b in SUBS.items():
+        a2 = "".join(MATHMAP.get(c, c) for c in a)
+        t = t.replace(a2, b)
+    t = t.replace("limsup", "\\limsup ").replace("liminf", "\\liminf ")
+    return "$" + t + "$"
+
+
+FUNC = re.compile(r"(?<![A-Za-z0-9_])(?:[A-Za-zφθναδ](?:_[A-Za-z0-9]+)?′?₀?)\((?:[^()]|\([^()]*\))*\)")
+SUBTOK = re.compile(r"(?<![A-Za-z0-9])(?:" + "|".join(sorted((re.escape(k) for k in SUBS), key=len, reverse=True)) + r")(?![A-Za-z0-9])")
+LIM = re.compile(r"\b(limsup|liminf)\b")
+
+
 def tex_escape(s):
+    spans = []
+
+    def keep(txt):
+        spans.append(txt)
+        return "\x00%d\x00" % (len(spans) - 1)
+
+    s = re.sub(r"10([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)", lambda m: keep("$10^{" + m.group(1).translate(str.maketrans("⁻⁰¹²³⁴⁵⁶⁷⁸⁹", "-0123456789")) + "}$"), s)
+    s = FUNC.sub(lambda m: keep(latexify(m.group(0))) if not re.match(r"^(R[0-9]|Section|Table|Theorem|E417)", m.group(0)) else m.group(0), s)
+    s = SUBTOK.sub(lambda m: keep(latexify(m.group(0))), s)
+    s = LIM.sub(lambda m: keep("$\\" + m.group(1) + "$"), s)
+    tokens = re.split(r"(\s+|[,.;:()\[\]/<>=+])", s)
+    for i, tok in enumerate(tokens):
+        if tok in VARS:
+            tokens[i] = keep(latexify(tok))
+    s = "".join(tokens)
     s = s.replace("\\", r"\textbackslash{}")
     for a, b in (("&", r"\&"), ("%", r"\%"), ("#", r"\#"), ("_", r"\_"), ("$", r"\$")):
         s = s.replace(a, b)
-    s = re.sub(r"10([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)", lambda m: "$10^{" + m.group(1).translate(str.maketrans("⁻⁰¹²³⁴⁵⁶⁷⁸⁹", "-0123456789")) + "}$", s)
     out = []
     for ch in s:
-        out.append("$" + UNI[ch] + "$" if ch in UNI else ch)
-    return "".join(out)
+        out.append("$" + MATHMAP[ch].strip() + "$" if ch in MATHMAP else ch)
+    s = "".join(out)
+    s = re.sub("\x00(\\d+)\x00", lambda m: spans[int(m.group(1))], s)
+    return s
 
 
 in_refs = False
@@ -190,7 +230,5 @@ doc_tex = r"""\documentclass[11pt]{article}
 """ + abstract.strip() + r"""
 \end{abstract}
 """ + rest + "\n\\end{document}\n"
-for a, b2 in ((r"$\delta$\_max", r"$\delta_{\max}$"), (r"$\delta$\_k", r"$\delta_k$"), (r"w\_k", r"$w_k$"), (r"D\_k", r"$D_k$"), (r"H\_2F", r"$H_{2F}$"), (r"H\_MON", r"$H_{\mathrm{MON}}$"), (r"H\_J", r"$H_J$"), (r"P\_y", r"$P_y$"), (r"$\alpha$\_H", r"$\alpha_H$"), (r"W\_H", r"$W_H$"), (r"d\_crit", r"$d_{\mathrm{crit}}$")):
-    doc_tex = doc_tex.replace(a, b2)
 open(OUT_TEX, "w", encoding="utf-8").write(doc_tex)
 print("wrote", OUT_DOCX, OUT_TEX)
