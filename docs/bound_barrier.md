@@ -1,6 +1,5 @@
-# Bound barrier for state-level proofs, version 2 (corrected). K-2SO, 31 Dec 2026.
-This replaces BOUND_BARRIER.md, which is kept unchanged for the record. Corrections follow Q9-0's check
-(Q90_verify/VERIFY_BB.md):
+# Bound barrier for state-level proofs, version 2 (corrected). 31 Dec 2026.
+This is version 2. Its corrections follow an independent check:
 - (i) the world is the D = infinity world W_H(y, inf); the finite-D world violates a C(y) row, and "barrier = max over D" is withdrawn;
 - (ii) the scale law (C3) is "<=" in general, with "=" only where qA lies inside the totients.
 Labels: PROVED / CERTIFIED (exact integer arithmetic, or floats with an explicit rounding margin where stated) / EVIDENCE / CONJECTURE.
@@ -35,7 +34,7 @@ of primes in patterns.
   a(e') >= a(e) by minimality. Compositions are comparisons along the composite dilation, since the state map is deterministic.
 - (C3) For a state set A: nu_world(dil q A) = kappa * sum_{c in A, qc in S} 1/(qc) <= nu_world(A)/q, with equality when qc is in S
   for every c in A. For q = 2^k, 2c is in S for every c in S (phi(2a) or phi(4a)), so the equalities that reality has (qA inside T)
-  hold in the world. [This is the correction (ii). The finite-D world fails here for c > D/2 (Q9-0's violated row), which is why
+  hold in the world. [This is the correction (ii). The finite-D world fails here for c > D/2 (the violated row found by the independent check), which is why
   D = infinity is used.]
 - (C4) Caps: kappa <= 1. RC: mu(d) = mu(1)/d with E1 = 0. Rough loss 0 <= any P_y.
   Star row, LEMMA STAR-H [PROVED]: for every D, sum_{d in S, d > D} 1/d <= B(D) * kappa^{-1}, i.e. the world's star mass
@@ -51,16 +50,16 @@ of primes in patterns.
   using sum_{e >= e*} 1/phi(p^e) = p/((p - 1) phi(p^{e*})), which is exactly the summand of B in jo_eval.build.
   This is Josepho's (6) argument with "nu(T) <= 1" replaced by "kappa sum_{S} 1/w = 1". QED.
   So the star row holds at EVERY cutoff D_p, with no numerical tail.
-  (Q9-0's direct check, 10x margin at D_p = 1e3, 1e5, 1e7, agrees. harm_star.py confirms D_p <= 1e8 numerically.)
+  (the independent check's direct test, 10x margin at D_p = 1e3, 1e5, 1e7, agrees. star_row_check.py confirms D_p <= 1e8 numerically.)
 - OR / telescoping rows: they use pointwise conditions on allowed triples plus nu_dil equalities at q = 2, 4. The world's triples
   (e, e/2, e/4) are tie-case triples, always allowed, and the q = 2, 4 equalities hold in W_H(y, inf). [PROVED, argument level,
-  confirmed by Q9-0.]
+  confirmed by the independent check.]
 Soundness: a linear consequence of constraints that all hold in the world also holds in the world. For LP-dual certificates this is
 weak duality. Hence every C(y) proof, at any cutoff D_p, has
     U >= E_world[proof's loss] >= kappa * (sum_{d <= D_p} L(d)/d + sum_{d > D_p} 1/d) >= alpha_H(y, inf) := kappa * sum_{d in S} L(d)/d.
 
 ## 4. THEOREM (barrier, v2) [PROVED + CERTIFIED]
-No proof in C(y) gives limsup V/V' < 1/(1 - alpha_H(y, inf)). Certified lower bounds (harm_cert3.py: exact floors/ceilings at scale
+No proof in C(y) gives limsup V/V' < 1/(1 - alpha_H(y, inf)). Certified lower bounds (barrier_values.py: exact floors/ceilings at scale
 1e30 for d <= D; tail Zt <= B Z_D/(1 - B) from Lemma STAR-H; 0 <= L <= 1):
 
 | y | exact up to D | states | B(D) | tail Zt <= | alpha_H(y, inf) in | barrier >= |
@@ -70,7 +69,7 @@ No proof in C(y) gives limsup V/V' < 1/(1 - alpha_H(y, inf)). Certified lower bo
 | 1021 | 1e10 | 4,732,411 | 1.382e-3 | 5.80e-3 | [0.1308759646, 0.1324408789] | **1.1505838** |
 | 2053 | 1e9 | 2,653,881 | 9.380e-3 | 4.13e-2 | [0.1273633144, 0.1380385050] | **1.1459523** |
 
-(y = 1021 at D = 1e9 gives a weaker lower bound, 1.1501056: harm_cert3_1021.log.)
+(y = 1021 at D = 1e9 gives a weaker lower bound, 1.1501056: barrier_y1021.log.)
 Compared with v1: at y = 257 the barrier is 1.1587294 (v1: 1.158764835, a finite-D value). Larger y gives weaker certified lower
 bounds here, because the exact part is shorter (D = 1e9 at y = 2053). The point estimates (D = 1e8 midpoints) are 1.1545 / 1.1509 / 1.1476.
 Our certified 1.182926 (y = 257) is 0.0242 above the y = 257 barrier.
@@ -84,7 +83,7 @@ Our certified 1.182926 (y = 257) is 0.0242 above the y = 257 barrier.
   that gap (truncated worlds), and RC is worth about 0.0006 in U at full scale (RELCAP.md). The rest needs merge information
   (lower bounds on prime patterns), which is parity-blocked (OUTSIDE_CY.md (a), (d)).
 - The "max over D" remark of v1 is WITHDRAWN. alpha_H(y, D) is not flat in D (0.1464 at D = 8, 0.1383 at D = 1e3, 0.13702 at D = 1e7;
-  Q9-0). Only the D = infinity value is a barrier for C(y).
+  the independent check). Only the D = infinity value is a barrier for C(y).
 
-Scripts: harm_cert3.py (this table), harm_star.py (numerical star check), harm_tail2.py (an older, weaker Rankin-DFS tail,
+Scripts: barrier_values.py (this table), star_row_check.py (numerical star check), harm_tail2.py (an older, weaker Rankin-DFS tail,
 superseded by Lemma STAR-H), jo_harm_cert.py (v1).

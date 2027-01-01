@@ -37,7 +37,7 @@
    "files": {
     "cfam_A_ex37.npz": "5b192b30a2fa7d396d4b039288dbd70c90e0ba0a60f292821cc9e07003523b12",
     "rel_h28_c1.00_yK.npy": "d9ceb9da313a9bede67c810745e4dd9ab71b114920dfb628beef983e80ea9dcc",
-    "i8_cls.py": "ae332d53d88acd9b29a5fd89afc0992051bc325852d84e8f915b82d78bca7784"
+    "check_certificate_classes.py": "ae332d53d88acd9b29a5fd89afc0992051bc325852d84e8f915b82d78bca7784"
    }
   },
   {
@@ -77,7 +77,7 @@
    "files": {
     "cfam_N_ex37.npz": "f5ebef0c91f1bd40f13fe823536516319b5f81f9361d16625f0d7c3bc2307dba",
     "rel_h28_c1.00_yK.npy": "d9ceb9da313a9bede67c810745e4dd9ab71b114920dfb628beef983e80ea9dcc",
-    "i8_cls.py": "ae332d53d88acd9b29a5fd89afc0992051bc325852d84e8f915b82d78bca7784"
+    "check_certificate_classes.py": "ae332d53d88acd9b29a5fd89afc0992051bc325852d84e8f915b82d78bca7784"
    }
   }
  ]

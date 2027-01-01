@@ -1,4 +1,4 @@
-# K-2SO (jo_lp5 = jo_lp3 + UPWARD rows (t<0 in files): nu(A)/t + nu(t*{c: h_t(c)<h_t(j)}) <= 1, A = {d lift: h_t(d)>=h_t(j)}; warm start from argv[8]): Josepho-type weights by LP with row AND column generation (float HiGHS); output rational weights for
+# (jo_lp5 = jo_lp3 + UPWARD rows (t<0 in files): nu(A)/t + nu(t*{c: h_t(c)<h_t(j)}) <= 1, A = {d lift: h_t(d)>=h_t(j)}; warm start from argv[8]): Josepho-type weights by LP with row AND column generation (float HiGHS); output rational weights for
 # exact evaluation by jo_eval2.py. Usage: jo_lp2.py y D Tmax Jmax iters out.txt [Btarget_D]
 # Btarget_D: the D at which the weights will be used (sets the star cost B in the objective); default D.
 import sys, os, time
@@ -7,7 +7,7 @@ from fractions import Fraction
 import scipy.sparse as sp
 from scipy.optimize import linprog
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import jo_eval as JE
+import josepho_eval as JE
 y, D, Tmax, Jmax, iters = map(int, sys.argv[1:6]); out = sys.argv[6]
 Bt = float(sys.argv[7]) if len(sys.argv) > 7 else None
 t0 = time.time()

@@ -1,4 +1,4 @@
-/* R2-Q5 lowU_exact/cmerge.c : EXACT level-2 merge counts (SPEC.md), C port of mlib.py (same definition, same lemma).
+/* low_range_exact/cmerge.c : EXACT level-2 merge counts (SPEC.md), C port of mlib.py (same definition, same lemma).
  * merged(v,Q) <=> exists n' < a*Q with phi(n') = N = v*(Q-1)   (Q | a  -> merged, flag inv).
  * Fast path: witnesses n' = l(t)*y, t <= 1e8 totient (l(t) from Lt.bin = t1e8.npz), t | N, t != v, y = N/t + 1 prime,
  *            y does not divide l(t), l(t)*y < aQ.  Exhaustive unless F1 / F2 / F3 (SPEC sec 4); flagged undecided -> exact DFS.

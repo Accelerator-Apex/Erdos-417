@@ -13,7 +13,7 @@ The paper is in paper/ as paper.md, paper.docx and paper.tex. It has not been pe
 | R4 | The limit points form a closed interval and R is continuous | Lean | lean/Erdos417/PL_LimitPoints.lean, PL_Circle.lean |
 | R5 | V′ is regularly varying | Lean | lean/Erdos417/VpRegularProof.lean |
 | R6 | limsup V/V′ < 1.182926 | Certified by two exact programs, depending on Josepho's deduction from OpenAI's estimates | certificates/bound/ |
-| R7 | No upper-bound proof of the class C(y) goes below 1.1587294 at y = 257 | Proved, with certified values | certificates/barrier/, docs/BOUND_BARRIER_v2.md |
+| R7 | No upper-bound proof of the class C(y) goes below 1.1587294 at y = 257 | Proved, with certified values | certificates/barrier/, docs/bound_barrier.md |
 | R8 | Conjecture E417 with Hypothesis FCM and smaller premises implies that the limit does not exist | Proved from named premises, with the certificate arithmetic in Lean | lean/Erdos417/I8T_Ex37.lean, Step7_Closure*.lean, certificates/conditional/ |
 
 ## Building the Lean proofs
@@ -33,11 +33,11 @@ The build prints the axioms of the main theorems. Every one of them should be a 
 The scripts need Python 3 with numpy. The bound R6 takes about 40 minutes with the exact evaluator and about 6 minutes with the fast one.
 
 ```
-python certificates/bound/jo_eval3.py 257 100000000000 certificates/bound/w_K2SO_1182926.txt 100000000
-python certificates/bound/jo_fast3.py 257 100000000000 certificates/bound/w_K2SO_1182926.txt 100000000
+python certificates/bound/eval_exact.py 257 100000000000 certificates/bound/weights_1182926.txt 100000000
+python certificates/bound/eval_fast.py 257 100000000000 certificates/bound/weights_1182926.txt 100000000
 ```
 
-The last argument sums the rough term over primes up to 10⁸, and leaving it out gives the weaker value 1.1829382. Both scripts print U and 1/(1 − U), and the reference outputs are the .out files in the same folder. The barrier values come from certificates/barrier/harm_cert3.py, with its logs beside it. The conditional certificates are in certificates/conditional/I8_ex37.json and the exact checker is chk_i8.py. The two nominal tables it reads are about 570 MB each, which is too large for GitHub, so they will be on Zenodo.
+The last argument sums the rough term over primes up to 10⁸, and leaving it out gives the weaker value 1.1829382. Both scripts print U and 1/(1 − U), and the reference outputs are the .out files in the same folder. The barrier values come from certificates/barrier/barrier_values.py, with its logs beside it. The conditional certificates are in certificates/conditional/certificates_final.json and the exact checker is check_certificate.py. The two nominal tables it reads are about 570 MB each, which is too large for GitHub, so they will be on Zenodo.
 
 ## Credits
 

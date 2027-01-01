@@ -1,4 +1,4 @@
-# R2-Q5 (31 Dec): TAIL FIX for the empty-bottom family. add_family_cf.py / build_corr.py step (c) integrate the family
+# (31 Dec): TAIL FIX for the empty-bottom family. add_family_cf.py / build_corr.py step (c) integrate the family
 # (K = 1 atoms v = p - 1, weight c x CK(1) = c per du, kernel Xi_k(sigma_u), sigma_u = 1 + log(gam u/lam)/lam, f = 1) only over
 # u = lnln p in [u_c, 40]. This script ADDS the omitted part u in (40, U1] to UB (same binning as the original: sigma beyond the
 # last bin goes to the last bin), and prints a rigorous bound for the remainder u > U1. No other field is changed.

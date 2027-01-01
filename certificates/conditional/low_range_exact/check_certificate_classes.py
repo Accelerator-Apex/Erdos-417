@@ -1,8 +1,8 @@
 # D-O: Lean I8 (Theorem1Logic, Lemma 7**_U fixed functional) on a cert-format nominal WITH tails, following 0-0-0's eval7.py part (B)
 # exactly (soft walls as cert_fam, H2*_cell(delta) union-level costs, e_bin = 0 so B0 = SA0 = Sw = Str0 = Str1 = 0), plus
 # T0 = supfac * R * supXi0c and T1 = supfac * R * (S1hat + delta_T * supP1) from T_corr.json (supfac = sup_sigma |1 + R_soft| for K = 1).
-# usage: i8_cls.py cf.npz rel.npy|none Ztag out.json|- [delta]
-# R2-Q5 COPY of DO_I6/tailZ/i8_z.py (original untouched) with PER-CELL error classes g['cls'] (mark_lowU.py): class 0 cells carry the
+# usage: check_certificate_classes.py cf.npz rel.npy|none Ztag out.json|- [delta]
+# copy of the certificate script i8_z.py with PER-CELL error classes g['cls'] (mark_low_range.py): class 0 cells carry the
 # relative error delta (H2*_cell), class 1 (rigorous interval, nominal = midpoint) relative error 1, class 2 (exact) error 0. So
 # Adv0hat = delta a0[0] + a0[1], Adv0one = delta b0[0] + b0[1], Advhat = delta a1[0] + a1[1], Advone = delta b1[0] + b1[1].
 import sys, os, math, json, hashlib, numpy as np
@@ -30,7 +30,7 @@ for c in (0,1,2):
     AA[c]=((af*c0).sum(),c0.sum(),(af*c1).sum(),c1.sum())
 a0,b0,a1,b1=AA[0]; a0I,b0I,a1I,b1I=AA[1]
 print('class masses (b0): H %.4e  interval %.4e  exact %.4e'%(AA[0][1],AA[1][1],AA[2][1]))
-TC=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','DO_I6','T_corr.json')))['constants'][Ztag]
+TC=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','data','tail_constants.json')))['constants'][Ztag]
 Rm=Fr(TC['tail_mass_bound']['value']); X0=Fr(TC['supXi0c_N1']); S1=Fr(TC['S1hat_N1']); P1=Fr(TC['supP1_N1']); DT=Fr(TC['delta_max_allowed'])
 SF=Fr(math.ceil(supf*1e6),10**6)
 T0=SF*Rm*X0; T1=SF*Rm*(S1+DT*P1); t0=float(T0); t1=float(T1)

@@ -1,6 +1,6 @@
 # Conjecture E417: the totient merge conjecture (v2, simplified)
 
-Coordinator, 31 Dec 2026. This replaces the v1 draft (`CONJECTURE_E417.md`, kept for its history). Labels: PROVED, EVIDENCE, CONJECTURE.
+31 Dec 2026. This replaces an earlier draft. Labels: PROVED, EVIDENCE, CONJECTURE.
 
 ## In one sentence
 
@@ -29,7 +29,7 @@ Event 1 is the central case. It asks whether Q′ = (v/t)(Q − 1) + 1 is prime,
 
   Σ_{Q prime, log log Q ∈ I, Q merges with v} 1/Q = (1 + θ) · r(v, I),  with |θ| ≤ ε,
 
-where **r(v, I) is the certificate's per-cell rate** (the calibrated merge rate used in the nominal). **Evidence that r ≈ Bateman–Horn:** the calibrated rates agree with the Bateman–Horn prediction BH(v, I) to 1–2% for single exchanges and 5–7% for re-split unions wherever this was measured (Q9-0, E417_HJ.md). So E417 is, in effect, a Bateman–Horn statement, but it is stated against r, which is what the certificate uses.
+where **r(v, I) is the certificate's per-cell rate** (the calibrated merge rate used in the nominal). **Evidence that r ≈ Bateman–Horn:** the calibrated rates agree with the Bateman–Horn prediction BH(v, I) to 1–2% for single exchanges and 5–7% for re-split unions wherever this was measured (independent check). So E417 is, in effect, a Bateman–Horn statement, but it is stated against r, which is what the certificate uses.
 
 Here **BH(v, I)** is the Bateman–Horn prediction for the same "merges" event: the probability that at least one exchange or re-split occurs, computed with the usual singular-series factors. The same statement is made at levels 3 and up, with Q replaced by the higher primes of the chain.
 
@@ -66,7 +66,7 @@ I6's open non-parity items are Hypothesis FCM (flat chains), the band reduction,
 
 E417 is a special case of a quantitative Bateman–Horn conjecture, not a consequence of the twin prime conjecture.
 
-## Evidence (Q9-0, 31 Dec; EVIDENCE)
+## Evidence (independent check, 31 Dec; EVIDENCE)
 
 | Pattern | Exact count against Bateman–Horn |
 |---|---|
@@ -95,4 +95,4 @@ Not required, and dropped: kernel data checks for the superseded 19/16 bound, a 
 E417 uses the COMPLETE merge event of SPEC.md: **(v, Q) merges iff some n′ < l(v)·Q has φ(n′) = v(Q − 1)**, where l(v) is v's least preimage.
 - This covers every exchange (all t, exact +1 terms) and every re-split at once.
 - So no family list has to be complete, and the old premise O1e disappears.
-- This is exactly the event the exact C count computes. At low U, the calibrated and exact masses differ by 0.4% (Q9-0).
+- This is exactly the event the exact C count computes. At low U, the calibrated and exact masses differ by 0.4%.

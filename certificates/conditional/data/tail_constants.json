@@ -1,0 +1,79 @@
+{
+ "what": "Tail constants T0, T1 for Theorem1Logic.StructBounds (t_0, t_1 = normalised tails of omitted atoms) on the cut-Z nominal + empty-bottom family (c = 0.72), atoms to B = 1e13 inside the nominal. 25 Dec 2026. Notes: project notes, GAPS6 Step 4.",
+ "recommended": "Z=3500",
+ "constants": {
+  "Z=3500": {
+   "B": "1e13",
+   "tail_mass_bound": {
+    "value": "249/100000",
+    "what": "R_3500(1e13) PROVED (Lemma BC chain, project notes, GAPS6 Step 2(iii))"
+   },
+   "supXi0c_N1": "8481/10000",
+   "S1hat_N1": "299/250000000",
+   "supP1_N1": "1789/100000000",
+   "delta_max_allowed": "1/20",
+   "T0": "2111769/1000000000",
+   "T0_float": 0.002111769,
+   "T1": "1041069/200000000000000",
+   "T1_float": 5.205345e-09
+  },
+  "Z=10000": {
+   "B": "1e13",
+   "tail_mass_bound": {
+    "value": "80657/10000000",
+    "what": "R_1e4(1e13) PROVED (Lemma BC chain, project notes, GAPS6 Step 2(iii))"
+   },
+   "supXi0c_N1": "401/500",
+   "S1hat_N1": "299/250000000",
+   "supP1_N1": "1781/100000000",
+   "delta_max_allowed": "1/20",
+   "T0": "32343457/5000000000",
+   "T0_float": 0.0064686914,
+   "T1": "336581661/20000000000000000",
+   "T1_float": 1.682908305e-08
+  }
+ },
+ "units": "same normalisation as the nominal (atom weight A_v = 1/v; W ~ 1.80-1.85 with the family); t_1 in RAW k=1 units (not sc-scaled), as in I8.",
+ "rho_range": "bounds hold for rho in [0,1] (uses |f_v - rho| <= 1). LEAN ISSUE: StructBounds states 'forall rho : R, ||t_k rho|| <= T_k'; t_k is affine in rho, so for nonzero tails this is UNSATISFIABLE. It must be weakened to rho in [0,1] (or |rho - rhohat| <= e0, the only place it is used: theorem2 at rho0 with |rho0 - rhohat| <= e0).",
+ "delta": "T1 includes delta * sup int|K1| with delta <= 1/20; valid whenever the HL tolerance used in I8 is <= 0.05.",
+ "PROVED": [
+  "R_3500(1e13) <= 0.0024900, R_1e4(1e13) <= 0.0080657 (Lemma BC chain: exact V_300 to 1e15, V_1000 to 1e13, V_3500/V_1e4 to 1e11; Rankin R_300(1e15) <= 9.8246e-4; Gonk's fixed W2, CHECKED by 0-0-0 at 1e4/2e4)",
+  "|int K_0 (1-q)| <= sup Xi_0^(c) (K_0 >= 0, q in [0,1])",
+  "Fact M: the HL deletion q^HL is nonincreasing in u (from its formula), hence |int K_1 (1-q^HL)| <= S1hat (layer representation); deviation part <= delta int|K_1| under HL_U^+ (hypothesis)",
+  "f_v in (0,1]"
+ ],
+ "FLOAT_not_interval": [
+  "kernel sups sup Xi0c, S1hat, sup int|K1| (y-grid 0.02, reproduced by 0-0-0 with 0.01 to all printed digits; inflated 1%)"
+ ],
+ "HYPOTHESIS": [
+  "HL_U^+ covers the families of the omitted atoms (union form, already stated for every cofactor configuration)"
+ ],
+ "NOMINAL_EVIDENCE": [
+  "head atoms v <= 1e8 (exact data + MC merges), tail atoms (1e8,1e13] sampled (exact arrays to 1e11; preimage sampling beyond, unbiasedness checked +0.4%), empty-bottom family (recipe at u_c = lnln Z, c = 0.72); no soft walls (h0 not applied)"
+ ],
+ "I8_check_tail_only": {
+  "Z=3500": "T1 + |kappa| T0 = 5.21e-9 + 1.5e-7*2.11e-3 = 5.5e-9 against ||D(rhohat)|| = 1.20e-8 / 1.89e-8 / 1.27e-8 (seeds 1-3): tail uses 29-46% of ||D|| before Str/Adv terms",
+  "Z=1e4": "T1 = 1.68e-8 > ||D(rhohat)|| = 3.2e-9 .. 9.5e-9: FAILS"
+ },
+ "eps_net_gauge": {
+  "Z=3500 N1 (seeds 1,2,3)": [
+   0.0276,
+   0.0158,
+   0.0161
+  ],
+  "Z=3500 head-only eps*": [
+   0.0327,
+   0.0205,
+   0.0205
+  ],
+  "Z=1e4 N1 (seeds 1,2)": [
+   0.0029,
+   -0.0064
+  ],
+  "Z=1e4 head-only": [
+   0.0164,
+   0.0056
+  ]
+ },
+ "corr_final_npz": "corr_final.npz itself has the cut at XB = Z = 1e8 (UC = lnln 1e8): its omitted atoms are V_1e8 above 1e8, mass >= 0.131 (PROVED lower bound via V_2e5) with NO usable upper bound; T1 there would be >= ~1e-7 >> ||D||. So the tail can only be carried on a cut-Z rebuild of the corrected nominal (this file), not on corr_final.npz as built."
+}

@@ -1,19 +1,19 @@
-# R2-Q5 lowU_exact/mark_lowU.py: low-U (Q <= 2.5e8) level-2 deletion cells of a FULL nominal (after l2cal_cz -> asm3_cz -> add_family_tail)
-# replaced by RIGOROUS data, with a per-cell class for i8_cls.py:
+# low_range_exact/mark_low_range.py: low-U (Q <= 2.5e8) level-2 deletion cells of a FULL nominal (after l2cal_cz -> asm3_cz -> add_family_tail)
+# replaced by RIGOROUS data, with a per-cell class for check_certificate_classes.py:
 #   class 2 (E, exact): bottom v in the exact table: KQ = k(w_j) q_ex (q_ex = exact merged 1/Q-mass / total 1/Q-mass over the cell), error 0;
 #   class 1 (I, interval): other bottoms: true q in [0, 1], so KQ = k(w_j)/2 (midpoint) with |relative error| <= 1;
 #   class 0 (H): everything else (cells with U_j > UCUT, level-3 rows, family rows): unchanged, error delta (E417 / calibration).
 # Low cells = original level-2 data rows (lvl 2, ii >= 0), grid points UC <= U_j <= UCUT, UCUT = 2.91, so that the whole cell window
 # [U_j - 0.05, U_j + 0.05) lies below lnln(2.5e8) = 2.9619 (the exact table covers Q in (3500, 2.5e8]); fine bins used: centres in
 # [U_j - 0.05, U_j + 0.05) n [UC, 2.96). Grid points U_j < UC stay 0 (nominal convention: q = 0 there).
-# usage: python -I mark_lowU.py full_in.npz out.npz [exact_table.npz [rest=I|rest=H]]   (cwd = lowU_exact; needs bottoms.npz)
+# usage: python -I mark_low_range.py full_in.npz out.npz [exact_table.npz [rest=I|rest=H]]   (cwd = low_range_exact; needs bottoms.npz)
 #   rest=H: bottoms NOT in the exact table keep their calibrated cells and class 0 (E417 content) instead of the interval.
 import numpy as np, math, sys
 rho = 0.5425985860984710; lam = math.log(1/rho); gam = 0.3234575341913807; b = math.log(gam/lam) + lam/2; a1 = 2*math.log(2) - 1
 g = dict(np.load(sys.argv[1])); out = sys.argv[2]; E = np.load(sys.argv[3]) if len(sys.argv) > 3 else None; REST = sys.argv[4] if len(sys.argv) > 4 else 'rest=I'
 assert REST in ('rest=I', 'rest=H')
 UCUT = 2.91; UHI = 2.96
-# ---- kernel tables, verbatim from DO_I6/lvl2_z3500/deletion_tail.py
+# ---- kernel tables, verbatim from deletion_tail.py
 YG=np.arange(-12,14,0.02); FY=np.exp(b*YG-lam*YG**2/2); EY=np.exp(-2j*np.pi*YG)
 SGT=np.arange(-5.0,4.0001,0.01); WG=np.arange(0,30.0001,0.05); dw=0.05
 tab={}
