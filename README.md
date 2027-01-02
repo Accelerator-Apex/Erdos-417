@@ -39,7 +39,7 @@ python certificates/bound/eval_exact.py 257 100000000000 certificates/bound/weig
 python certificates/bound/eval_fast.py 257 100000000000 certificates/bound/weights_1182926.txt 100000000
 ```
 
-The last argument sums the rough term over primes up to 10⁸, and leaving it out gives the weaker value 1.1829382. Both scripts print U and 1/(1 − U), and the reference outputs are the .out files in the same folder. The barrier values come from certificates/barrier/barrier_values.py, with its logs beside it. The conditional certificates are in certificates/conditional/certificates_final.json and the exact checker is check_certificate.py. The two nominal tables it reads are about 570 MB each, which is too large for GitHub, so they will be on Zenodo.
+The last argument sums the rough term over primes up to 10⁸, and leaving it out gives the weaker value 1.1829382. Both scripts print U and 1/(1 − U), and the reference outputs are the .out files in the same folder. The barrier values come from certificates/barrier/barrier_values.py, with its logs beside it. The conditional certificates are in certificates/conditional/certificates_final.json and the exact checker is check_certificate.py. The two nominal tables it reads are about 570 MB each, which is too large for GitHub, so they are in a separate Zenodo dataset, with the DOI 10.5281/zenodo.25867393 (https://doi.org/10.5281/zenodo.25867393). The script certificates/flat_chains/dcrit_exact.py takes one of them as input, and the SHA256SUMS.txt file in that record gives their checksums.
 
 ## Citing this work
 
